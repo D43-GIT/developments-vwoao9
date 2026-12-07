@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="media/jph-logo.png">
+<title>Jürgen Production House · Development work</title>
+<style>
+@font-face{font-family:"JPoppins";src:url("fonts/poppins-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JPoppins";src:url("fonts/poppins-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"JMono";src:url("fonts/geist-mono.woff2") format("woff2");font-display:swap}
+:root{
+  --bg:#171717;--card:#1E1E1E;--line:#2E2E2E;--txt:#F2F2F2;--dim:#B8B8B8;--faint:#8A8A8A;
+  --copper:#A96437;--copper-text:#C98455;
+  --head:"JPoppins",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JMono",ui-monospace,monospace;
+  --r:12px;--pad:clamp(20px,5vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font-family:var(--head);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img,video{display:block;width:100%;height:auto}
+main{max-width:1240px;margin:0 auto;padding:0 var(--pad) 72px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.conf{color:var(--copper-text)}
+header{padding:clamp(36px,7vw,72px) 0 clamp(28px,5vw,48px);display:flex;flex-direction:column;gap:22px}
+header .logo{width:min(280px,62vw)}
+h1{font-weight:600;font-size:clamp(28px,4.6vw,52px);line-height:1.12;letter-spacing:-.02em;max-width:18ch}
+.lede{color:var(--dim);font-size:clamp(16px,1.6vw,18px);max-width:52ch}
+section{padding:clamp(36px,6vw,64px) 0 0}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--line);padding-top:22px;margin-bottom:22px}
+.sec-head .n{font-family:var(--mono);font-size:12px;color:var(--faint)}
+h2{font-weight:600;font-size:clamp(21px,2.4vw,28px);letter-spacing:-.01em}
+.note{color:var(--dim);font-size:15px;margin:14px 0 0;max-width:62ch}
+
+/* before / after */
+.compare{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/2;background:#000;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.compare .after{clip-path:inset(0 0 0 var(--x,50%))}
+.compare .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:var(--txt);box-shadow:0 0 12px rgba(0,0,0,.6);pointer-events:none}
+.compare .knob{position:absolute;top:50%;left:var(--x,50%);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--copper);display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.5);pointer-events:none}
+.compare .knob svg{width:22px;height:22px;stroke:#FAFAFA}
+.compare .tag{position:absolute;bottom:14px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:6px;pointer-events:none}
+.compare .tag.l{left:14px}.compare .tag.r{right:14px}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+
+.grid{display:grid;gap:14px;margin-top:14px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.tile{border-radius:var(--r);overflow:hidden;background:var(--card);position:relative}
+.tile img,.tile video{aspect-ratio:16/9;object-fit:cover}
+.stills .tile img{aspect-ratio:3/2}
+.cap{font-size:14px;color:var(--dim);padding:10px 2px 0}
+.cap b{color:var(--txt);font-weight:600;display:block;font-size:15px}
+a.tile{color:inherit;text-decoration:none}
+a.tile:focus-visible{outline:2px solid var(--copper-text);outline-offset:3px}
+
+.films video{border-radius:var(--r);background:#000;aspect-ratio:16/9}
+
+.close{margin-top:clamp(48px,7vw,80px);border-top:1px solid var(--line);padding-top:32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.close p{font-size:clamp(18px,2vw,22px);font-weight:600;max-width:30ch}
+.close .logo{width:170px;opacity:.9}
+footer{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 22px}
+
+@media (max-width:760px){
+  .g3{grid-template-columns:1fr}
+  .renders.g3{grid-template-columns:1fr 1fr}
+  .g2{grid-template-columns:1fr}
+  .compare .knob{width:38px;height:38px;margin:-19px 0 0 -19px}
+}
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1000ms cubic-bezier(.22,1,.36,1),transform 1000ms cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+.tile{transition:transform 900ms cubic-bezier(.22,1,.36,1)}
+a.tile-wrap:hover .tile{transform:translateY(-3px)}
+footer a{color:var(--copper-text);text-decoration:none}
+footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <img class="logo" src="media/jph-logo.png" alt="Jürgen Production House" width="900" height="300">
+  <p class="eyebrow conf">Confidential · Preview only</p>
+  <h1>Your development, in the light and life it will have.</h1>
+  <p class="lede">A few pieces of our recent work for Gold Coast developments. Every piece is directed and checked by our own team.</p>
+</header>
+
+<section class="rv" aria-labelledby="s1">
+  <div class="sec-head"><span class="n">01</span><h2 id="s1">Your site, in its best light</h2></div>
+  <div class="compare" id="cmp" style="--x:50%">
+    <img src="media/roy-before.jpg" alt="Drone photo over the Nerang River towards the Surfers Paradise skyline, as shot in the middle of the day" width="2400" height="1600">
+    <img class="after" src="media/roy-after.jpg" alt="The same drone photo relit to golden hour, every building in the same place" width="2400" height="1600">
+    <span class="bar"></span>
+    <span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6l6 6"/><path d="M15 6l6 6l-6 6"/></svg></span>
+    <span class="tag l">As shot</span><span class="tag r">Golden hour</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the photo as shot with the golden hour version">
+  </div>
+  <p class="note">Drag across the picture. Same drone photo, same buildings, same spot. Only the light changes.</p>
+  <div class="grid g3 stills">
+    <a class="tile-wrap" href="media/roy-sunrise.jpg" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+      <div class="tile"><img src="media/roy-sunrise.jpg" alt="The same view at sunrise" loading="lazy" width="1800" height="1200"></div>
+      <p class="cap"><b>Sunrise</b>Same view, soft morning light</p>
+    </a>
+    <a class="tile-wrap" href="media/roy-view2-golden.jpg" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+      <div class="tile"><img src="media/roy-view2-golden.jpg" alt="A higher view of the skyline at golden hour" loading="lazy" width="1800" height="1200"></div>
+      <p class="cap"><b>Golden hour</b>A second angle, higher up</p>
+    </a>
+    <a class="tile-wrap" href="media/roy-view3-sunset.jpg" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+      <div class="tile"><img src="media/roy-view3-sunset.jpg" alt="A third angle over the bridge and island at sunset" loading="lazy" width="1800" height="1200"></div>
+      <p class="cap"><b>Sunset</b>A third angle, over the bridge</p>
+    </a>
+  </div>
+</section>
+
+<section class="rv" aria-labelledby="s2">
+  <div class="sec-head"><span class="n">02</span><h2 id="s2">From renders to a living building</h2></div>
+  <div class="grid g3 renders">
+    <div class="tile"><video data-lazy muted loop playsinline preload="none" poster="media/render-02.jpg" aria-label="Couple on a balcony in the morning"><source data-src="media/render-02.mp4" type="video/mp4"></video></div>
+    <div class="tile"><video data-lazy muted loop playsinline preload="none" poster="media/render-03.jpg" aria-label="Residents' gym"><source data-src="media/render-03.mp4" type="video/mp4"></video></div>
+    <div class="tile"><video data-lazy muted loop playsinline preload="none" poster="media/render-06.jpg" aria-label="Light on the bathhouse steps"><source data-src="media/render-06.mp4" type="video/mp4"></video></div>
+    <div class="tile"><video data-lazy muted loop playsinline preload="none" poster="media/render-08.jpg" aria-label="The pool deck from above"><source data-src="media/render-08.mp4" type="video/mp4"></video></div>
+    <div class="tile"><video data-lazy muted loop playsinline preload="none" poster="media/render-10.jpg" aria-label="A hand in the pool at sunset"><source data-src="media/render-10.mp4" type="video/mp4"></video></div>
+    <div class="tile"><video data-lazy muted loop playsinline preload="none" poster="media/render-12.jpg" aria-label="Arriving at the building"><source data-src="media/render-12.mp4" type="video/mp4"></video></div>
+  </div>
+  <p class="note">Made from a developer's renders, before the building exists. <span class="conf">Confidential, preview only.</span></p>
+</section>
+
+<section class="rv" aria-labelledby="s3">
+  <div class="sec-head"><span class="n">03</span><h2 id="s3">Finished property films</h2></div>
+  <div class="grid g2 films">
+    <div>
+      <video data-lazy muted loop playsinline controls preload="none" poster="media/film-beach.jpg" aria-label="Beachfront home film, Mermaid Beach"><source data-src="media/film-beach.mp4" type="video/mp4"></video>
+      <p class="cap"><b>Beachfront home</b>Mermaid Beach</p>
+    </div>
+    <div>
+      <video data-lazy muted loop playsinline controls preload="none" poster="media/film-waterfront.jpg" aria-label="Waterfront home film, Broadbeach Waters"><source data-src="media/film-waterfront.mp4" type="video/mp4"></video>
+      <p class="cap"><b>Waterfront home</b>Broadbeach Waters</p>
+    </div>
+  </div>
+</section>
+
+<div class="close">
+  <p>Want to see this for your project? Just reply to Jürgen.</p>
+  <img class="logo" src="media/jph-logo.png" alt="Jürgen Production House" width="900" height="300" loading="lazy">
+</div>
+<footer>
+  <span class="eyebrow">Jürgen Production House · Gold Coast</span>
+  <span class="eyebrow"><a href="https://www.jurgenproductionhouse.com.au/" target="_blank" rel="noopener">Website</a></span>
+  <span class="eyebrow"><a href="https://www.instagram.com/jurgen_production_house/" target="_blank" rel="noopener">Instagram</a></span>
+  <span class="eyebrow conf">Confidential · Preview only · Please do not share</span>
+</footer>
+
+</main>
+<script>
+(function(){
+  var c=document.getElementById('cmp'),r=c.querySelector('input');
+  function set(v){c.style.setProperty('--x',v+'%')}
+  r.addEventListener('input',function(){set(r.value)});
+  var vids=[].slice.call(document.querySelectorAll('video[data-lazy]'));
+  function load(v){var s=v.querySelector('source[data-src]');if(s){s.src=s.getAttribute('data-src');s.removeAttribute('data-src');v.load()}}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+      if(e.isIntersecting){load(v);var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}})},{rootMargin:'200px 0px'});
+    vids.forEach(function(v){io.observe(v)});
+  }else{vids.forEach(function(v){load(v);v.play()})}
+  var rv=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window){var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});rv.forEach(function(el){ro.observe(el)})}else{rv.forEach(function(el){el.classList.add('in')})}
+})();
+</script>
+</body>
+</html>
